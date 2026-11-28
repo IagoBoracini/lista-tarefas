@@ -1,55 +1,38 @@
 
 # 📋 Lista de Tarefas
 
-Aplicação web desenvolvida para organização e gerenciamento de tarefas do dia a dia, com uma interface moderna, intuitiva e responsiva.
+Aplicação web para gerenciamento e organização de tarefas, desenvolvida com HTML, CSS e JavaScript.
 
-O projeto permite acompanhar atividades, atualizar tarefas e controlar o que já foi concluído, mantendo os dados salvos no próprio navegador.
+O projeto foi desenvolvido com foco em praticidade, organização e experiência do usuário, apresentando uma interface moderna para facilitar o acompanhamento das atividades do dia a dia.
 
 ## 🚀 Demonstração
 
-**Acesse o projeto online:** [Lista de Tarefas](https://lista-tarefas-blue-one.vercel.app)
-
-## 🖥️ Preview
-
-<img width="700" alt="Preview da aplicação Lista de Tarefas" src="https://github.com/user-attachments/assets/3dcd7d96-6b40-422e-ac7a-d7ee42f0fc58" />
+Acesse a aplicação: **[Lista de Tarefas](https://lista-tarefas-blue-one.vercel.app)**
 
 ## ✨ Funcionalidades
 
-- **Adicionar tarefas:** cadastre novas atividades.
-- **Editar tarefas:** atualize as informações das atividades existentes.
-- **Concluir tarefas:** marque atividades como concluídas.
-- **Excluir tarefas:** remova atividades que não são mais necessárias.
-- **Armazenamento local:** mantenha as tarefas salvas utilizando LocalStorage, mesmo após fechar ou atualizar a página.
+- **Cadastro de tarefas:** adicione novas atividades à sua lista.
+- **Edição de tarefas:** atualize as informações das atividades cadastradas.
+- **Conclusão de tarefas:** marque atividades como concluídas e acompanhe seu progresso.
+- **Exclusão de tarefas:** remova atividades quando necessário.
+- **Persistência de dados:** armazenamento das tarefas no navegador por meio do LocalStorage.
 
-## 🛠️ Tecnologias utilizadas
+## 🛠️ Tecnologias
 
-- HTML5
-- CSS3
-- JavaScript
-- LocalStorage
+| Tecnologia | Utilização |
+|---|---|
+| HTML5 | Estrutura da aplicação |
+| CSS3 | Estilização e interface |
+| JavaScript | Lógica e funcionalidades |
+| LocalStorage | Armazenamento local dos dados |
 
-## 📱 Interface
+## 📚 Sobre o desenvolvimento
 
-- Layout moderno e intuitivo.
-- Elementos visuais e interações aprimoradas.
-- Estilização responsiva para diferentes tamanhos de tela.
-
-## ⚙️ Como executar localmente
-
-1. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/IagoBoracini/lista-tarefas.git
-   ```
-
-2. Acesse a pasta do projeto:
-
-   ```bash
-   cd lista-tarefas
-   ```
-
-3. Abra o arquivo `index.html` no navegador.
+Este projeto faz parte da minha jornada de aprendizado em Desenvolvimento Full Stack e foi desenvolvido para praticar conceitos fundamentais de desenvolvimento web, manipulação do DOM, eventos JavaScript e armazenamento de dados no navegador.
 
 ---
 
-Desenvolvido por [Iago Boracini](https://github.com/IagoBoracini).
+Desenvolvido por **[Iago Boracini](https://github.com/IagoBoracini)**.
+
+[GitHub](https://github.com/IagoBoracini) • [Demonstração online](https://lista-tarefas-blue-one.vercel.app)
+
