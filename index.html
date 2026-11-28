@@ -4,95 +4,177 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#161B33">
 
     <title>Lista de Tarefas</title>
 
-    <!-- Fonte -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%235646F0'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+    <!-- Fontes -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap"
         rel="stylesheet">
 
-    <!-- Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <!-- Aplica o tema salvo antes de desenhar a página (evita piscar) -->
+    <script>
+        (function () {
+            try {
+                var tema = localStorage.getItem("tema");
+                if (tema === "claro" || tema === "escuro") {
+                    document.documentElement.dataset.tema = tema;
+                }
+            } catch (e) { }
+        })();
+    </script>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <main class="container">
+    <!-- Ícones (sprite) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+        <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></symbol>
+        <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" /></symbol>
+        <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16v4zM13.5 6.5l4 4" /></symbol>
+        <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></symbol>
+        <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" /></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5" /></symbol>
+        <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></symbol>
+        <symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><path d="M8 12.5l2.8 2.8L16 9.8" /></symbol>
+        <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8M3 13v6a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6M3 13h5l1 2h6l1-2h5" /></symbol>
+    </svg>
 
-        <header class="cabecalho">
-            <h1>
-                <i class="fa-solid fa-list-check"></i>
-                Minha Lista de Tarefas
-            </h1>
+    <div class="app">
 
-            <p>Organize seu dia de forma simples e eficiente.</p>
-        </header>
+        <!-- Painel lateral: data e progresso -->
+        <aside class="painel" id="painel" aria-label="Resumo do dia">
 
-        <section class="adicionar">
-
-            <div class="input-box">
-                <i class="fa-solid fa-pen"></i>
-
-                <input type="text" id="tarefa" placeholder="Digite uma nova tarefa...">
-            </div>
-
-            <button id="botao">
-                <i class="fa-solid fa-plus"></i>
-                Adicionar
-            </button>
-
-        </section>
-
-        <section class="container-lista">
-
-            <div class="filtros">
-
-                <button class="filtro ativo" data-filtro="todas">
-                    <i class="fa-solid fa-layer-group"></i>
-                    Todas
-                </button>
-
-                <button class="filtro" data-filtro="pendentes">
-                    <i class="fa-regular fa-clock"></i>
-                    Pendentes
-                </button>
-
-                <button class="filtro" data-filtro="concluidas">
-                    <i class="fa-solid fa-circle-check"></i>
-                    Concluídas
-                </button>
-
-            </div>
-
-            <div id="grafico">
-
-                <h2>Suas tarefas</h2>
-
-                <ul id="lista"></ul>
-
-            </div>
-
-            <footer class="rodapeLista">
-
-                <span id="infotarefas">
-                    0 tarefas de 0 concluídas
+            <div class="marca">
+                <span class="logo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><path d="M6 12.5l4 4L18 8" /></svg>
                 </span>
+                <span class="marca-nome">Tarefas</span>
 
-                <button id="btnLimpar" class="btnLimpar">
-                    <i class="fa-regular fa-trash-can"></i>
-                    Limpar concluídas
+                <button class="btn-tema" id="btnTema" type="button" aria-label="Mudar para o tema escuro">
+                    <svg class="icone" id="icoLua" aria-hidden="true"><use href="#i-moon" /></svg>
+                    <svg class="icone" id="icoSol" aria-hidden="true" hidden><use href="#i-sun" /></svg>
+                </button>
+            </div>
+
+            <div class="data">
+                <p class="dia-semana" id="diaSemana">Hoje</p>
+                <p class="dia-mes" id="diaMes"></p>
+            </div>
+
+            <div class="progresso" id="progresso" role="progressbar" aria-label="Progresso das tarefas"
+                aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <svg class="anel" viewBox="0 0 120 120" aria-hidden="true">
+                    <circle class="anel-trilho" cx="60" cy="60" r="52" />
+                    <circle class="anel-avanco" id="anelAvanco" cx="60" cy="60" r="52" />
+                </svg>
+                <div class="anel-texto">
+                    <strong id="percentual">0%</strong>
+                    <span>concluído</span>
+                </div>
+            </div>
+
+            <div class="textos">
+                <p class="resumo" id="infotarefas" aria-live="polite">0 de 0 tarefas concluídas</p>
+                <p class="mensagem" id="mensagemDia">Adicione a primeira tarefa para começar.</p>
+            </div>
+
+        </aside>
+
+        <!-- Área principal -->
+        <main class="principal">
+
+            <form class="composer" id="formTarefa" novalidate>
+                <div class="campo">
+                    <label class="sr-only" for="tarefa">Nova tarefa</label>
+                    <svg class="icone campo-icone" aria-hidden="true"><use href="#i-pencil" /></svg>
+                    <input type="text" id="tarefa" placeholder="O que precisa ser feito?" autocomplete="off"
+                        aria-describedby="erroCampo">
+                </div>
+
+                <button id="botao" class="btn-primario" type="submit">
+                    <svg class="icone" aria-hidden="true"><use href="#i-plus" /></svg>
+                    <span class="btn-texto">Adicionar tarefa</span>
                 </button>
 
-            </footer>
+                <p class="erro-campo" id="erroCampo" role="alert" hidden>Escreva uma tarefa para adicionar.</p>
+            </form>
 
-        </section>
+            <section class="lista-area" aria-labelledby="tituloLista">
 
-    </main>
+                <div class="lista-cabecalho">
+                    <h1 id="tituloLista">Suas tarefas</h1>
+
+                    <div class="filtros" id="filtros" role="group" aria-label="Filtrar tarefas">
+                        <span class="indicador" id="indicador" aria-hidden="true"></span>
+
+                        <button class="filtro ativo" data-filtro="todas" type="button" aria-pressed="true">
+                            <svg class="icone" aria-hidden="true"><use href="#i-layers" /></svg>
+                            <span class="filtro-nome">Todas</span>
+                            <span class="contagem" id="cntTodas">0</span>
+                        </button>
+
+                        <button class="filtro" data-filtro="pendentes" type="button" aria-pressed="false">
+                            <svg class="icone" aria-hidden="true"><use href="#i-clock" /></svg>
+                            <span class="filtro-nome">Pendentes</span>
+                            <span class="contagem" id="cntPendentes">0</span>
+                        </button>
+
+                        <button class="filtro" data-filtro="concluidas" type="button" aria-pressed="false">
+                            <svg class="icone" aria-hidden="true"><use href="#i-circle-check" /></svg>
+                            <span class="filtro-nome">Concluídas</span>
+                            <span class="contagem" id="cntConcluidas">0</span>
+                        </button>
+                    </div>
+                </div>
+
+                <ul id="lista" class="lista"></ul>
+
+                <div class="vazio" id="vazio" hidden>
+                    <span class="vazio-icone" aria-hidden="true">
+                        <svg class="icone"><use href="#i-inbox" /></svg>
+                    </span>
+                    <h2 id="vazioTitulo">Nada por aqui ainda</h2>
+                    <p id="vazioTexto">Escreva a primeira tarefa acima e pressione Enter.</p>
+                </div>
+
+                <footer class="rodape-lista">
+                    <span class="dica">Clique em uma tarefa para concluí-la.</span>
+
+                    <button id="btnLimpar" class="btnLimpar" type="button" disabled
+                        title="Nenhuma tarefa concluída para limpar">
+                        <svg class="icone" aria-hidden="true"><use href="#i-trash" /></svg>
+                        Limpar concluídas
+                    </button>
+                </footer>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Avisos -->
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <!-- Confirmação -->
+    <dialog class="dialogo" id="dialogo" aria-labelledby="dialogoTitulo2">
+        <form method="dialog">
+            <h2 id="dialogoTitulo2"></h2>
+            <p id="dialogoTexto"></p>
+            <div class="dialogo-acoes">
+                <button class="btn-secundario" value="cancelar">Cancelar</button>
+                <button class="btn-perigo" value="confirmar" id="dialogoConfirmar">Confirmar</button>
+            </div>
+        </form>
+    </dialog>
 
     <script src="script.js"></script>
 
